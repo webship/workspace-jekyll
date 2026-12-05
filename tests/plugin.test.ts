@@ -89,7 +89,7 @@ test('the start and build scripts: the site made once, built for its own address
   assert.match(start, /^exec sleep infinity$/m, 'on DDEV the daemon stays, so it is not started again');
   const build = read('scripts/jekyll-build.sh');
   assert.match(build, /--config "_config\.yml,\.\.\/\.webship-jekyll\/_config\.workspace\.yml"/, 'the project\'s address after the site\'s own config');
-  assert.match(build, /bundle install --prefer-local/, 'the image\'s gems first');
+  assert.match(build, /bundle install --local --quiet 2> \/dev\/null \|\| bundle install --prefer-local/, 'the image\'s gems first, nothing fetched; rubygems.org only for a gem the site adds');
   assert.match(build, /"\$@"/, 'the watch passes --watch on');
   const site = read('scripts/jekyll-demo-site.sh');
   const pack = path.join(PKG, '..', 'jekyll-steps', 'demo', 'jekyll-demo-site.sh');

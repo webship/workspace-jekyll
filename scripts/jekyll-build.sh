@@ -18,6 +18,7 @@ if [ "${1:-}" = --stop ] || [ "${1:-}" = --watch ] ; then
 fi
 mkdir -p "${GEM_HOME}" "${BUNDLE_APP_CONFIG}" "${HOME}"
 cd site
-bundle check > /dev/null 2>&1 || bundle install --prefer-local --quiet
+# The image's gems first, with nothing fetched; rubygems.org only for a gem the site adds.
+bundle check > /dev/null 2>&1 || bundle install --local --quiet 2> /dev/null || bundle install --prefer-local --quiet
 [ "${1:-}" = --watch ] && echo $$ > "${pidfile}"
 exec bundle exec jekyll build --config "_config.yml,../.webship-jekyll/_config.workspace.yml" "$@"

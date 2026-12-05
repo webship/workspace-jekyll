@@ -163,10 +163,16 @@ runtime. Build the site again before a run when its source has changed.
 
 | Runtime | The address | Proven with this builder |
 | --- | --- | --- |
-| DDEV (the default) | `https://<name>.ddev.site` | Yes: the step pack 9/9, its must-fail check (17; the two that need a second name for the site are for a site on this machine), the first feature 2/2 twice, the testing hook, the rebuild (a new post served after it) and the watch (a post added while watching served 2 s later; a new watch ends the old one; `--stop`), a backup restored (8.6 MB, no database), a stop and start; the web container capped at 512 MB by `rt_memory` (the site's own memory 55 MiB, the rest page cache); the first start 143 s (the image's gems compiled), a start after a restore 32 s |
+| DDEV (the default) | `https://<name>.ddev.site` | Yes: the step pack 9/9, its must-fail check (17; the two that need a second name for the site are for a site on this machine), the first feature 2/2 twice, the testing hook, the rebuild (a new post served after it) and the watch (a post added while watching served 2 s later; a new watch ends the old one; `--stop`), a backup restored (no database), a stop and start, and a first start again from no site; the web container capped at 512 MB by `rt_memory` (the site's own memory 55 MiB, the rest page cache); the first start 143 s (the image's gems compiled), a start after a restore 32 s |
 | Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | Yes: the step pack 9/9 twice, its must-fail check 19/19, the rebuild and the watch (`--stop`), a backup restored, a stop (0.5 s) and start; web 512 MB and the stack's mail catcher 128 MB by `rt_memory`; the image 379 MB, with no compiler in it (gcc, cc, make, g++ absent); the site's first start 20 s; a peak of 236 MiB, 41 MiB of it the site's own |
-| Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | PROOF-PODMAN |
-| Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | PROOF-KIND |
+| Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | Yes: the same as Docker Compose; web 512 MB and mail 128 MB by `rt_memory`; a stop in 0.7 s; the site's first start 16 s; a peak of 227 MiB, 42 MiB of it the site's own |
+| Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | Yes (kind): the step pack 9/9, its must-fail check (17; the two that need a second name for the site are for a site on this machine), the rebuild and the watch (`--stop`), a backup restored, a stop (0.1 s) and start; the pod limited to 512 MiB by `rt_memory`, before and after; the site's first start 11 s; a peak of 150 MiB, 38 MiB of it the site's own |
+
+Each proof built 4.4.1 on core 1.0.60; the step pack's suite ran from this machine against the project's address. The
+first kind run found that a site's first `bundle install` with no lock resolved for every platform from rubygems.org
+(186 MB on DDEV, 518 MB in the pod: killed by its 512 MiB limit, the pod's own, the host untouched): every install now
+takes the image's gems first with nothing fetched (`bundle install --local`), and asks rubygems.org only for a gem the
+site adds; the proofs above were run again with it.
 
 Lando and Docksal are runtimes of the workspace too, not proven with this builder yet: it says so and stops, before
 anything is made.
