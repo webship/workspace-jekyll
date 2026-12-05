@@ -93,8 +93,9 @@ A workspace starts empty, so the manifest says what else this plugin needs (`nee
 
 - one sites folder, for the builder: `dev`, `test`, `sandboxes`, `demos` (`dev` is the one added when none is there).
 - `ai-agents`, `ai-skills`, `ai-commands` and `ai-prompts`: the AI folders its items are placed in.
-- Webship Workspace 1.0.60 or newer: the site's container is capped through the core's runtime layer (`rt_memory`). An
-  older workspace is told so before anything is made.
+- Webship Workspace 1.0.60 or newer: the site's containers are capped through the core's runtime layer (`rt_memory`:
+  web 512 MB everywhere, and off DDEV the generic stack's mail catcher 128 MB). An older workspace is told so before
+  anything is made.
 
 Everything the site does runs in its container, through the container tool the workspace already needs.
 
@@ -163,7 +164,7 @@ runtime. Build the site again before a run when its source has changed.
 | Runtime | The address | Proven with this builder |
 | --- | --- | --- |
 | DDEV (the default) | `https://<name>.ddev.site` | Yes: the step pack 9/9, its must-fail check (17; the two that need a second name for the site are for a site on this machine), the first feature 2/2 twice, the testing hook, the rebuild (a new post served after it) and the watch (a post added while watching served 2 s later; a new watch ends the old one; `--stop`), a backup restored (8.6 MB, no database), a stop and start; the web container capped at 512 MB by `rt_memory` (the site's own memory 55 MiB, the rest page cache); the first start 143 s (the image's gems compiled), a start after a restore 32 s |
-| Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | PROOF-DOCKER |
+| Docker Compose (`--runtime docker`) | `http://127.0.0.1:<port>` | Yes: the step pack 9/9 twice, its must-fail check 19/19, the rebuild and the watch (`--stop`), a backup restored, a stop (0.5 s) and start; web 512 MB and the stack's mail catcher 128 MB by `rt_memory`; the image 379 MB, with no compiler in it (gcc, cc, make, g++ absent); the site's first start 20 s; a peak of 236 MiB, 41 MiB of it the site's own |
 | Podman (`--runtime podman`) | `http://127.0.0.1:<port>` | PROOF-PODMAN |
 | Kubernetes (`--runtime kubernetes`) | `http://<node address>:<NodePort>` | PROOF-KIND |
 

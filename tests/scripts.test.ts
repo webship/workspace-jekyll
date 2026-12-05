@@ -129,6 +129,7 @@ test('a new project on DDEV: Ruby and the site\'s gems in the web image (no comp
   assert.doesNotMatch(nginx, /ddev-generated|fastcgi/);
   assert.match(r.calls, /ddev config --project-type=php --docroot=site\/_site --project-name=jk2 --omit-containers=db --auto[\s\S]*ddev start -y\n[\s\S]*healthy /);
   assert.match(r.calls, /^rt_memory web 512m$/m, 'DDEV\'s web container capped through the core');
+  assert.doesNotMatch(r.calls, /^rt_memory mail/m, 'DDEV\'s mail catcher is in the web container');
 });
 
 test('--plain: a bare jekyll new site', () => {
@@ -170,7 +171,7 @@ for (const rt of ['docker', 'podman']) {
     assert.match(r.calls, /^rt_web_build jekyll: RUN apt-get update && apt-get install -y --no-install-recommends build-essential .* gem install --no-document --install-dir \/opt\/webship-jekyll\/gems jekyll:4\.4\.1 .* apt-get purge -y --auto-remove build-essential/m);
     assert.doesNotMatch(r.calls, /debian\.sources/, 'the official image lists Debian\'s archive only: nothing to set aside');
     assert.match(r.calls, /^rt_serve 4000 exec bash \.\/\.webship-jekyll\/jekyll-start\.sh serve$/m);
-    assert.match(r.calls, /^rt_memory web 512m$/m);
+    assert.match(r.calls, /^rt_memory web 512m\nrt_memory mail 128m$/m, 'the web container and the stack\'s mail catcher capped through the core');
     assert.match(fs.readFileSync(path.join(root, 'dev', 'jk5', '.webship-jekyll', 'env.sh'), 'utf8'), /^SITE_URL=http:\/\/127\.0\.0\.1:8600$/m);
     assert.doesNotMatch(r.calls + r.stdout, /ddev\.site/);
   });

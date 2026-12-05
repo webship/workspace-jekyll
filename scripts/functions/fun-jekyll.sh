@@ -59,6 +59,7 @@ readonly JEKYLL_RUNTIMES='ddev docker podman kubernetes';
 # DDEV's web container on DDEV (nginx, PHP-FPM unused, and the builds), the stack's web container elsewhere (the builds
 # and jekyll serve); a person's `memory:` in core/config/plugin.jekyll.settings.yml wins.
 readonly JEKYLL_MEMORY='512m';
+readonly JEKYLL_MAIL_MEMORY='128m';
 readonly JEKYLL_IN_CONTAINER='/var/www/html';
 
 # No users: a static site has none.
@@ -223,8 +224,11 @@ function jekyll_runtime_config() {
   rt_serve "${JEKYLL_PORT}" "$(jekyll_serve_line)" ;
 }
 
+# The memory limits of the site's containers (rt_memory, webship/workspace#1044): its web container on every runtime,
+# and the stack's mail catcher off DDEV (the generic stack has one; a static site sends no mail, so it is kept small).
 function jekyll_memory() {
-  rt_memory web "${JEKYLL_MEMORY}" ;
+  rt_memory web "${JEKYLL_MEMORY}" || return 1 ;
+  [ "${1:-ddev}" = ddev ] || rt_memory mail "${JEKYLL_MAIL_MEMORY}" ;
 }
 
 # Build the site again in its container, from this machine (through the runtime's own exec: ddev exec, or the runtime
@@ -301,7 +305,7 @@ function jekyll_build() {
   fi
   base_url="$(jekyll_url)" ;
   jekyll_write_env "${project_path}" "${line}" "${kind}" "${base_url}" || { echo "The Jekyll site's settings could not be written." ; exit 1 ; } ;
-  jekyll_memory || { echo "The Jekyll site's memory limit could not be written through the runtime layer." ; exit 1 ; } ;
+  jekyll_memory "${runtime}" || { echo "The Jekyll site's memory limit could not be written through the runtime layer." ; exit 1 ; } ;
 
   if [ "${INSTALL}" == 'yes' ] ; then
     echo "Starting the project: Jekyll ${line} on Ruby ${JEKYLL_RUBY_VERSION}${runtime:+ on ${runtime}}; its image installs the site's gems, and its first start makes the site and builds it (some minutes)." ;
