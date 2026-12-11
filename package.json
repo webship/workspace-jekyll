@@ -1,6 +1,6 @@
 {
   "name": "@webship.co/workspace-jekyll",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Jekyll for Webship Workspace: the builder (`cmd-jekyll-project.sh`) in every sites folder, which makes a static site with Jekyll on the official Ruby image by digest (Jekyll 4.4.1 or 4.3.4, on Ruby 3.4.13; the site's gems compiled into the image, no compilers kept): the demo site (made-up notes, a pager, a draft, a future post, an unpublished post, a feed and a sitemap) or a bare `jekyll new` site, built for the project's address, served by DDEV's nginx on DDEV or by jekyll serve on Docker Compose, Podman or Kubernetes. Two commands build it again (`cmd-jekyll-rebuild.sh`) or on every change in a screen (`cmd-jekyll-watch.sh`). The step pack for Jekyll sites wired into the testing setup of such a project, and its AI items: two agents, a skill, a command and two prompts.",
   "main": "dist/src/index.js",
   "types": "dist/src/index.d.ts",
