@@ -57,7 +57,7 @@ test('the functions carry the names the core\'s tools look for, and run the offi
   assert.match(src, /--omit-containers=db/, 'DDEV\'s db is omitted: a static site has none');
   assert.match(src, /^readonly JEKYLL_RUBY_IMAGE='docker\.io\/library\/ruby@sha256:b9ca1b2b1f19a50b4f496c5c3af813151dd03a19ee053c157c4ee569c1e581bb';/m, 'Ruby 3.4.13 pinned by digest');
   assert.match(src, /^readonly JEKYLL_LINES='4\.4\.1 4\.3\.4';$/m, 'the two lines');
-  assert.match(src, /^readonly JEKYLL_SITE_GEMS='[^']*csv:[0-9.]+[^']*base64:[0-9.]+';$/m, 'csv and base64 for Jekyll 4.3 on Ruby 3.4, pinned');
+  assert.match(src, /^readonly JEKYLL_SITE_GEMS='[^']*csv:[0-9.]+[^']*base64:[0-9.]+[^']*bigdecimal:[0-9.]+';$/m, 'csv, base64 and bigdecimal for Jekyll and Liquid on Ruby 3.4, pinned');
   for (const g of read('scripts/functions/fun-jekyll.sh').match(/^readonly JEKYLL_SITE_GEMS='([^']*)'/m)![1].split(' ')) assert.match(g, /^[a-z0-9_-]+:[0-9.]+$/, `${g} is pinned`);
   assert.doesNotMatch(src, /:latest\b|@latest\b/, 'nothing is taken at latest');
   assert.match(src, /^readonly JEKYLL_STEPS_VERSION='\^2\.0\.\d+';$/m, 'the testing setup takes the pack\'s release line');
@@ -94,7 +94,8 @@ test('the start and build scripts: the site made once, built for its own address
   const site = read('scripts/jekyll-demo-site.sh');
   const pack = path.join(PKG, '..', 'jekyll-steps', 'demo', 'jekyll-demo-site.sh');
   if (fs.existsSync(pack)) assert.strictEqual(site, fs.readFileSync(pack, 'utf8'), 'the same site as the step pack\'s demo');
-  assert.match(site, /gem "csv"\ngem "base64"/, 'csv and base64 in the Gemfile');
+  assert.match(site, /gem "csv"\ngem "base64"\ngem "bigdecimal"/, 'csv, base64 and bigdecimal in the Gemfile');
+  assert.match(read('scripts/jekyll-start.sh'), /gem "csv"\\ngem "base64"\\ngem "bigdecimal"/, 'and in a plain site\'s Gemfile');
   assert.match(site, /published: false/);
   assert.match(site, /_drafts/);
   assert.match(site, /2099-01-01/);
