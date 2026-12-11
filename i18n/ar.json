@@ -1,0 +1,13 @@
+{
+  "--install` from a sites folder (dev, test, sandboxes, demos), at https://": "--install` من مجلد مواقع (dev, test, sandboxes, demos)، على https://",
+  ".ddev.site: Jekyll 4.4.1": ".ddev.site: Jekyll 4.4.1",
+  "` in a screen (jekyll build --watch, until stopped).": "` في جلسة screen (jekyll build --watch، حتى يُوقَف).",
+  "` sets up webship-js with the step pack @webship-js/jekyll-steps: its steps check the listing and its pager,": "` يُعدّ webship-js مع حزمة الخطوات @webship-js/jekyll-steps: خطواتها تفحص القائمة وترقيم صفحاتها،",
+  "`, or `bash cmd-jekyll-watch.sh": "`، أو `bash cmd-jekyll-watch.sh",
+  "`bash cmd-jekyll-project.sh": "`bash cmd-jekyll-project.sh",
+  "`bash cmd-jekyll-rebuild.sh": "`bash cmd-jekyll-rebuild.sh",
+  "`bash cmd-tools-testing.sh": "`bash cmd-tools-testing.sh",
+  "compilers kept); its first start makes the site in": "تُحفظ مترجمات)؛ وينشئ أول تشغيل له الموقع في",
+  "Jekyll": "Jekyll",
+  "Make, build and serve a static site with Jekyll": "أنشئ موقعًا ثابتًا وابنِه وقدّمه باستخدام Jekyll"
+}
