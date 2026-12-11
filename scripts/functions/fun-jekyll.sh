@@ -45,8 +45,9 @@ readonly JEKYLL_DEFAULT_LINE='4.4.1';
 readonly JEKYLL_RUBY_IMAGE='docker.io/library/ruby@sha256:b9ca1b2b1f19a50b4f496c5c3af813151dd03a19ee053c157c4ee569c1e581bb';   # 3.4.13-slim-bookworm
 readonly JEKYLL_RUBY_VERSION='3.4.13';
 # The gems of the site, installed into the image with Jekyll of the line: the theme and the plugins the site uses, and
-# csv and base64, which Ruby 3.4 no longer ships and Jekyll 4.3 needs. The versions the pack's demo is proven with.
-readonly JEKYLL_SITE_GEMS='minima:2.5.2 jekyll-feed:0.18.0 jekyll-seo-tag:2.9.1 jekyll-sitemap:1.4.0 jekyll-paginate:1.1.0 csv:3.3.7 base64:0.3.0';
+# csv and base64, which Ruby 3.4 no longer ships and Jekyll 4.3 needs, and bigdecimal, which Ruby 3.4 no longer ships and
+# Liquid 4 needs on both lines (google-protobuf brought it in until 4.37.0, #7). The versions the pack's demo is proven with.
+readonly JEKYLL_SITE_GEMS='minima:2.5.2 jekyll-feed:0.18.0 jekyll-seo-tag:2.9.1 jekyll-sitemap:1.4.0 jekyll-paginate:1.1.0 csv:3.3.7 base64:0.3.0 bigdecimal:4.1.3';
 readonly JEKYLL_IMAGE_GEMS='/opt/webship-jekyll/gems';
 # The libraries Ruby itself needs at run time, which the official image has and DDEV's web image does not all have.
 readonly JEKYLL_RUBY_LIBS='libyaml-0-2 libffi8 libgmp10';

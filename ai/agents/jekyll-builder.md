@@ -58,7 +58,8 @@ The builder deletes a project of the same name first: stop if <name> is a projec
   `site/_drafts/`; a post dated in the future or with `published: false` stays off the site.
 - A gem: add it to `site/Gemfile` (a plugin also under `plugins:` in `_config.yml`); the next build installs it into
   the project. The image has no compilers: a gem with a C extension does not install. Say so, and propose a gem without one.
-- On Jekyll 4.3 and Ruby 3.4 a site needs `gem "csv"` and `gem "base64"` in its Gemfile (the builder adds them).
+- On Ruby 3.4 a site needs `gem "csv"` and `gem "base64"` (Jekyll 4.3) and `gem "bigdecimal"` (Liquid 4, both lines) in its
+  Gemfile (the builder adds them).
 - Never set `url` by hand for the workspace: the builder gives every build the project's address.
 
 ## Read a failing build
