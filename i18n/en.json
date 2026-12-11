@@ -1,0 +1,11 @@
+[
+  "--install` from a sites folder (dev, test, sandboxes, demos), at https://",
+  ".ddev.site: Jekyll 4.4.1",
+  "` in a screen (jekyll build --watch, until stopped).",
+  "` sets up webship-js with the step pack @webship-js/jekyll-steps: its steps check the listing and its pager,",
+  "`, or `bash cmd-jekyll-watch.sh",
+  "`bash cmd-jekyll-project.sh",
+  "`bash cmd-jekyll-rebuild.sh",
+  "`bash cmd-tools-testing.sh",
+  "compilers kept); its first start makes the site in"
+]
