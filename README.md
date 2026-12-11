@@ -21,9 +21,9 @@ the workspace folder of its kind.
   | 4.3.4 (`--line 4.3.4`) | 3.4.13 | the same |
 
 - **The site's gems in the image, no compilers kept:** Jekyll of the line, minima, jekyll-feed, jekyll-seo-tag,
-  jekyll-sitemap, jekyll-paginate, csv and base64 (the versions the step pack's demo is proven with) are installed into
-  the image (`/opt/webship-jekyll/gems`) in one RUN that installs the build tools, compiles the gems' C extensions
-  (eventmachine, http_parser.rb, bigdecimal) and purges the build tools again. The runtime layer's generic stack takes
+  jekyll-sitemap, jekyll-paginate, csv, base64 and bigdecimal (the versions the step pack's demo is proven with) are
+  installed into the image (`/opt/webship-jekyll/gems`) in one RUN that installs the build tools, compiles the gems' C
+  extensions (eventmachine, http_parser.rb, bigdecimal) and purges the build tools again. The runtime layer's generic stack takes
   one Dockerfile fragment on one stage, so the build tools leave in the same layer instead of a stage of their own.
 - **Built for the project's address:** every build reads `_config.yml`, then `.webship-jekyll/_config.workspace.yml`,
   which holds the project's address as `url`: the feed, the sitemap and the canonical addresses carry it.
@@ -55,12 +55,16 @@ Jekyll's last release is **4.4.1, of 2025-01-29**; there has been none since. Th
 commits up to 2026-10. The builder covers the two lines in use, 4.4.1 and 4.3.4. Ruby 3.4.13 is the Ruby both are
 proven on here; the step pack's CI also runs 4.4.1 on Ruby 4.0.10.
 
-### Jekyll 4.3 on Ruby 3.4: `csv` and `base64`
+### Jekyll on Ruby 3.4: `csv`, `base64` and `bigdecimal`
 
 Ruby 3.4 no longer ships `csv` and `base64` as default gems. Jekyll 4.3.4 loads `csv` itself, and its `safe_yaml`
 dependency loads `base64`, so on Ruby 3.4 a 4.3.4 site stops at its first build with `cannot load such file -- csv`.
 The builder installs both into the image and adds both to the site's Gemfile, on both lines (harmless on 4.4, which
 declares what it needs).
+
+Ruby 3.4 no longer ships `bigdecimal` either, and Liquid 4.0.4 (on both lines) loads it. It came into the image as a
+dependency of `google-protobuf` until 4.37.0 (2026-12-09), which no longer has it; a site then stopped at its first build
+with `cannot load such file -- bigdecimal`. The builder installs it into the image and adds it to the site's Gemfile too.
 
 ## Licence of the framework
 
