@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-jekyll
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-jekyll) · [GitHub](https://github.com/webship/workspace-jekyll) · [Issues](https://github.com/webship/workspace-jekyll/issues) · [Releases](https://github.com/webship/workspace-jekyll/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/jekyll) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Jekyll for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a static site
 with Jekyll on the official Ruby image, serves the site it builds, and builds it again on request; the
 [step pack for Jekyll sites](https://github.com/webship/jekyll-steps) wired into the testing setup of such a project;
@@ -71,7 +75,7 @@ with `cannot load such file -- bigdecimal`. The builder installs it into the ima
 Jekyll is MIT, Ruby is BSD-2-Clause or Ruby's own licence. The plugin carries no code of either: the image installs
 Jekyll and the site's gems from rubygems.org.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -80,6 +84,8 @@ bash core/scripts/plugins.sh --activate jekyll --with-needs    # plugins.jekyll 
 bash core/scripts/plugins.sh --install jekyll                  # the builder and its commands, functions, args, AI items
 bash core/scripts/plugins.sh --configure jekyll                # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require jekyll --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page.
 
@@ -119,6 +125,10 @@ Everything the site does runs in its container, through the container tool the w
 | `ai/` | The agents, the skill, the command and the prompts |
 | `src/index.ts` | `register(api)`: what the assistant is told about Jekyll here |
 | `features/jekyll.feature`, `features/jekyll-runtimes.feature` | Scenarios for the dashboard's own browser suite |
+
+## Users and roles
+
+None: the sites this covers have no sign-in, so no account is needed.
 
 ## The commands
 
